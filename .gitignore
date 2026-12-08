@@ -1,0 +1,33 @@
+# Vivado generated files
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.gen/
+*.ip_user_files/
+*.xpr
+*.jou
+*.log
+*.dcp
+*.bit
+*.str
+*.wdb
+/vivado/ip/clk_wiz_0/*
+!/vivado/ip/clk_wiz_0/clk_wiz_0.xci
+
+# GHDL / Cocotb
+sim_build/
+results.xml
+*.vcd
+*.ghw
+*.cf
+*.o
+__pycache__/
+*.pyc
+
+# Editor files
+.vscode/
+*.swp
+*~
+

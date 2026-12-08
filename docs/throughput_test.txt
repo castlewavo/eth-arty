@@ -1,0 +1,6 @@
+Sent:       10000
+Received:   9839
+Loss:       1.61%
+Throughput: 95.94 Mbps
+Frame rate: 7994.74 frames/s
+
