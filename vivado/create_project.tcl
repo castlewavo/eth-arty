@@ -1,8 +1,8 @@
 # Vivado (TM) v2016.1 (64-bit)
-# create_project.tcl: Tcl script for re-creating project 'eth_arty'
+# create_project2.tcl: Tcl script for re-creating project 'eth_arty'
 
 # Set the reference directory for source file relative paths (by default the value is script directory path)
-set origin_dir "."
+set origin_dir [file dirname [file normalize [info script]]]
 
 # Use origin directory path location variable, if specified in the tcl shell
 if { [info exists ::origin_dir_loc] } {
@@ -10,7 +10,7 @@ if { [info exists ::origin_dir_loc] } {
 }
 
 variable script_file
-set script_file "create_project.tcl"
+set script_file "create_project2.tcl"
 
 # Help information for this script
 proc help {} {
@@ -82,18 +82,39 @@ if {[string equal [get_filesets -quiet sources_1] ""]} {
 set obj [get_filesets sources_1]
 set files [list \
  "[file normalize "$origin_dir/../rtl/common/eth_crc32.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/common/checksum_pkg.vhd"]"\
  "[file normalize "$origin_dir/../rtl/mac/eth_mac_tx.vhd"]"\
  "[file normalize "$origin_dir/../rtl/mac/eth_mac_rx.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/eth_axis_tx.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/eth_axis_rx.vhd"]"\
  "[file normalize "$origin_dir/../rtl/common/axis_async_frame_fifo.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/arp_responder.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/ipv4_axis_rx.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/eth_axis_arb_mux.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/icmp_echo_responder.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/ipv4_axis_tx.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/eth_axis_demux.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/udp_axis_rx.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/ipv4_axis_arb_mux.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/ipv4_axis_demux.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/network/udp_axis_tx.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/application/udp_echo.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/top/eth_network_core.vhd"]"\
  "[file normalize "$origin_dir/ip/clk_wiz_0/clk_wiz_0.xci"]"\
- "[file normalize "$origin_dir/../rtl/top/eth_echo_core.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/top/udp_echo_core.vhd"]"\
  "[file normalize "$origin_dir/../rtl/top/eth_arty_top.vhd"]"\
- "[file normalize "$origin_dir/../rtl/common/eth_frame_generator.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/top/eth_echo_core.vhd"]"\
+ "[file normalize "$origin_dir/../rtl/application/eth_frame_generator.vhd"]"\
 ]
 add_files -norecurse -fileset $obj $files
 
 # Set 'sources_1' fileset file properties for remote files
 set file "$origin_dir/../rtl/common/eth_crc32.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/common/checksum_pkg.vhd"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property "file_type" "VHDL 2008" $file_obj
@@ -108,19 +129,89 @@ set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property "file_type" "VHDL 2008" $file_obj
 
+set file "$origin_dir/../rtl/network/eth_axis_tx.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/eth_axis_rx.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
 set file "$origin_dir/../rtl/common/axis_async_frame_fifo.vhd"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property "file_type" "VHDL 2008" $file_obj
 
-set file "$origin_dir/ip/clk_wiz_0/clk_wiz_0.xci"
+set file "$origin_dir/../rtl/network/arp_responder.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/ipv4_axis_rx.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/eth_axis_arb_mux.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/icmp_echo_responder.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/ipv4_axis_tx.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/eth_axis_demux.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/udp_axis_rx.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/ipv4_axis_arb_mux.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/ipv4_axis_demux.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/network/udp_axis_tx.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/application/udp_echo.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/top/eth_network_core.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir//ip/clk_wiz_0/clk_wiz_0.xci"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 if { ![get_property "is_locked" $file_obj] } {
   set_property "generate_synth_checkpoint" "0" $file_obj
 }
 
-set file "$origin_dir/../rtl/top/eth_echo_core.vhd"
+set file "$origin_dir/../rtl/top/udp_echo_core.vhd"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property "file_type" "VHDL 2008" $file_obj
@@ -130,7 +221,12 @@ set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property "file_type" "VHDL 2008" $file_obj
 
-set file "$origin_dir/../rtl/common/eth_frame_generator.vhd"
+set file "$origin_dir/../rtl/top/eth_echo_core.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property "file_type" "VHDL 2008" $file_obj
+
+set file "$origin_dir/../rtl/application/eth_frame_generator.vhd"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property "file_type" "VHDL 2008" $file_obj
@@ -188,7 +284,6 @@ if {[string equal [get_runs -quiet synth_1] ""]} {
   set_property flow "Vivado Synthesis 2016" [get_runs synth_1]
 }
 set obj [get_runs synth_1]
-set_property "needs_refresh" "1" $obj
 set_property "part" "xc7a100tcsg324-1" $obj
 
 # set the current synth run

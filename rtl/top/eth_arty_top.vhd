@@ -145,7 +145,21 @@ begin
             end if;
         end process;
         
-    echo_core : entity work.eth_echo_core
+    --app : entity work.eth_echo_core
+--    port map (
+--        rx_clk    => eth_rx_clk,
+--        rx_rst    => rx_rst,
+--        mii_rxd   => eth_rxd,
+--        mii_rx_dv => eth_rx_dv,
+--        mii_rx_er => eth_rxerr,
+
+--        tx_clk    => eth_tx_clk,
+--        tx_rst    => tx_rst,
+--        mii_txd   => eth_txd,
+--        mii_tx_en => eth_tx_en
+--    );
+
+    app : entity work.udp_echo_core
     port map (
         rx_clk    => eth_rx_clk,
         rx_rst    => rx_rst,
@@ -157,8 +171,7 @@ begin
         tx_rst    => tx_rst,
         mii_txd   => eth_txd,
         mii_tx_en => eth_tx_en
-    );
-    
+    );    
 
         
 

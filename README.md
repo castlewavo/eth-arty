@@ -1,1 +1,1 @@
-100BASE-TX Ethernet MAC and echo server implemented from scratch in VHDL on Artix-7 FPGA. 95.93 Mbps payload throughput
+Reusable VHDL Ethernet core (100BASE-TX/MII, ARP, IPv4, ICMP, UDP) implemented from scratch and tested as a UDP echo server on Arty A7-100T

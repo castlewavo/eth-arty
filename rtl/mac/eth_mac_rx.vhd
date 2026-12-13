@@ -94,8 +94,7 @@ begin
                         nibble_sel  <= '0';
                         frame_error <= '0';
                         if mii_rx_dv = '1' then
-                            if mii_rxd = x"5" and
-                               mii_rx_er = '0' then
+                            if mii_rxd = x"5" and mii_rx_er = '0' then
                                 pre_count <= 1;
                                 state <= PREAMBLE;
                             else

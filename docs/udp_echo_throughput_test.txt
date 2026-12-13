@@ -1,0 +1,7 @@
+Sent:        10000
+Received:    10000
+Loss:        0.00%
+Duration:    3.929 s
+Throughput:  29.97 Mbps
+Packet rate: 2544.88 packets/s
+
