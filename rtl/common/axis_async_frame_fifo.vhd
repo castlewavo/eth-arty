@@ -77,14 +77,12 @@ architecture rtl of axis_async_frame_fifo is
     attribute ASYNC_REG of wr_sync1 : signal is "TRUE";
     attribute ASYNC_REG of wr_sync2 : signal is "TRUE";
 
-    function bin_to_gray(bin : ptr_t)
-        return ptr_t is
+    function bin_to_gray(bin : ptr_t) return ptr_t is
     begin
         return bin xor shift_right(bin, 1);
     end function;
 
-    function full_pointer(gray : ptr_t)
-        return ptr_t is
+    function full_pointer(gray : ptr_t) return ptr_t is
         variable result : ptr_t;
     begin
         result := gray;
@@ -92,19 +90,14 @@ architecture rtl of axis_async_frame_fifo is
         return result;
     end function;
 
-    function ram_address(
-        ptr    : ptr_t;
-        offset : natural
-    ) return natural is
+    function ram_address(ptr    : ptr_t; offset : natural) return natural is
     begin
         return to_integer(ptr(SLOT_BITS-1 downto 0)) * SLOT_SIZE + offset;
     end function;
 
 begin
 
-    assert MAX_FRAME_BYTES <= SLOT_SIZE
-        report "Frame slot too small"
-        severity failure;
+    assert MAX_FRAME_BYTES <= SLOT_SIZE report "Frame slot too small" severity failure;
 
     -- CDC from rd pointer to wr domain
     process(s_axis_clk)
@@ -184,16 +177,6 @@ begin
     -- Read control (nver fetch beyond the last byte of a frame)
     rd_fetch <= '1' when m_axis_rst = '0' and fifo_empty = '0' and (out_valid = '0' or (m_axis_tready = '1' and out_reg(DATA_WIDTH) = '0')) else '0';
 
-    -- Synchronous RAM read
-    process(m_axis_clk)
-    begin
-        if rising_edge(m_axis_clk) then
-            if rd_fetch = '1' then
-                out_reg <= ram(ram_address(rd_bin, rd_offset));
-            end if;
-        end if;
-    end process;
-
     -- Read pointer and output validity
     process(m_axis_clk)
     begin
@@ -206,6 +189,7 @@ begin
             else
                 if rd_fetch = '1' then
                     out_valid <= '1';
+                    out_reg <= ram(ram_address(rd_bin, rd_offset)); -- sync ram read
                     if rd_offset < SLOT_SIZE-1 then
                         rd_offset <= rd_offset + 1;
                     end if;
